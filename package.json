@@ -1,0 +1,35 @@
+{
+  "name": "awardbrief-cli",
+  "version": "0.1.0",
+  "description": "MIT CLI for AwardBrief — cross-join open Grants.gov RFPs, historical USAspending.gov grant awards, and ProPublica IRS Form 990 financials in one command.",
+  "license": "MIT",
+  "type": "module",
+  "bin": {
+    "awardbrief": "bin/awardbrief.mjs",
+    "awardbrief-cli": "bin/awardbrief.mjs"
+  },
+  "files": [
+    "bin/",
+    "README.md",
+    "LICENSE"
+  ],
+  "keywords": [
+    "grants-gov",
+    "usaspending",
+    "irs-990",
+    "propublica",
+    "nonprofit",
+    "federal-grants",
+    "cli",
+    "awardbrief"
+  ],
+  "homepage": "https://awardbrief.hype-support.workers.dev",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/jimmyhype/awardbrief-cli.git"
+  },
+  "author": "Hype Support <jimmywosupport@proton.me>",
+  "engines": {
+    "node": ">=18"
+  }
+}
