@@ -41,9 +41,11 @@ npx awardbrief dossier "cybersecurity" --limit 10 --format csv --out cyber.csv
 ```
 
 ## Also Available On
-- **Interactive Web Explorer**: https://awardbrief.hype-support.workers.dev/
-- **Apify Store (Pay-Per-Event)**: https://apify.com/fetching_xerus_i4d/awardbrief-grants-990-intel
+- **Interactive Web Explorer (Deep-Linkable)**: https://awardbrief.hype-support.workers.dev/?q=clean+energy
+- **Apify Store & Apify MCP Server (Pay-Per-Event)**: https://apify.com/fetching_xerus_i4d/awardbrief-grants-990-intel
 - **OpenAPI Spec**: https://awardbrief.hype-support.workers.dev/openapi.json
+
+Includes automatic **cross-source award benchmarks** (`medianAwardUsd`, `avgAwardUsd`, `maxAwardUsd`, `topAwardingAgency`) and recipient **`awardToRevenueRatio`** across JSON, Markdown & RFC-4180 CSV exports.
 
 ## License & Data Attribution
 MIT © 2026 Hype Support (`jimmywosupport@proton.me`).  
