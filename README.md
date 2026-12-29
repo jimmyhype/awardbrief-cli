@@ -42,6 +42,7 @@ npx awardbrief dossier "cybersecurity" --limit 10 --format csv --out cyber.csv
 
 ## Also Available On
 - **Interactive Web Explorer (Deep-Linkable)**: https://awardbrief.hype-support.workers.dev/?q=clean+energy
+- **Topic Hub & Google Sheets `=IMPORTDATA()` CSV**: https://awardbrief.hype-support.workers.dev/topics/
 - **Apify Store & Apify MCP Server (Pay-Per-Event)**: https://apify.com/fetching_xerus_i4d/awardbrief-grants-990-intel
 - **OpenAPI Spec**: https://awardbrief.hype-support.workers.dev/openapi.json
 
