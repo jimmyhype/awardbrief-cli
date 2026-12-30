@@ -23,7 +23,7 @@
     "cli",
     "awardbrief"
   ],
-  "homepage": "https://awardbrief.hype-support.workers.dev",
+  "homepage": "https://awardbrief.org",
   "repository": {
     "type": "git",
     "url": "git+https://github.com/jimmyhype/awardbrief-cli.git"

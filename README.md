@@ -5,7 +5,7 @@
 
 **Cross-join open Grants.gov RFPs, past USAspending.gov grant awards, and recipient ProPublica IRS Form 990 financials/EIN in one command — zero crypto wallet required.**
 
-Powered by **[AwardBrief](https://awardbrief.hype-support.workers.dev)** (operated by **Hype Support**).
+Powered by **[AwardBrief](https://awardbrief.org)** (operated by **Hype Support**).
 
 ---
 
@@ -30,7 +30,7 @@ npx awardbrief nonprofits --ein 53-0196605
 
 ## Full Limits with API Credits (Card / Apple Pay)
 
-Free preview returns capped sample results. Purchase one-time, non-expiring credits at **[awardbrief.hype-support.workers.dev/#pricing](https://awardbrief.hype-support.workers.dev/#pricing)**:
+Free preview returns capped sample results. Purchase one-time, non-expiring credits at **[awardbrief.org/#pricing](https://awardbrief.org/#pricing)**:
 
 - **Starter Pack — $12** (300 credits · up to 150 full 3-source dossiers)
 - **Pro Pack — $29** (1,500 credits · up to 750 full 3-source dossiers)
@@ -41,10 +41,10 @@ npx awardbrief dossier "cybersecurity" --limit 10 --format csv --out cyber.csv
 ```
 
 ## Also Available On
-- **Interactive Web Explorer (Deep-Linkable)**: https://awardbrief.hype-support.workers.dev/?q=clean+energy
-- **Topic Hub & Google Sheets `=IMPORTDATA()` CSV**: https://awardbrief.hype-support.workers.dev/topics/
+- **Interactive Web Explorer (Deep-Linkable)**: https://awardbrief.org/?q=clean+energy
+- **Topic Hub & Google Sheets `=IMPORTDATA()` CSV**: https://awardbrief.org/topics/
 - **Apify Store & Apify MCP Server (Pay-Per-Event)**: https://apify.com/fetching_xerus_i4d/awardbrief-grants-990-intel
-- **OpenAPI Spec**: https://awardbrief.hype-support.workers.dev/openapi.json
+- **OpenAPI Spec**: https://awardbrief.org/openapi.json
 
 Includes automatic **cross-source award benchmarks** (`medianAwardUsd`, `avgAwardUsd`, `maxAwardUsd`, `topAwardingAgency`) and recipient **`awardToRevenueRatio`** across JSON, Markdown & RFC-4180 CSV exports.
 
