@@ -1,7 +1,7 @@
 {
   "name": "awardbrief-cli",
-  "version": "0.1.0",
-  "description": "MIT CLI for AwardBrief — cross-join open Grants.gov RFPs, historical USAspending.gov grant awards, and ProPublica IRS Form 990 financials in one command.",
+  "version": "0.2.0",
+  "description": "MIT CLI for AwardBrief — cross-join open Grants.gov RFPs, USAspending.gov grant awards, ProPublica IRS Form 990 financials & NIH RePORTER v2 projects/PIs in one command.",
   "license": "MIT",
   "type": "module",
   "bin": {
@@ -18,8 +18,15 @@
     "usaspending",
     "irs-990",
     "propublica",
+    "nih-reporter",
+    "nih",
     "nonprofit",
     "federal-grants",
+    "govcon",
+    "google-sheets",
+    "importdata",
+    "n8n",
+    "mcp",
     "cli",
     "awardbrief"
   ],

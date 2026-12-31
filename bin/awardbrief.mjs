@@ -1,23 +1,26 @@
 #!/usr/bin/env node
 import fs from "node:fs";
 
-const VERSION = "0.1.0";
-const DEFAULT_BASE_URL = "https://awardbrief.hype-support.workers.dev";
+const VERSION = "0.2.0";
+const DEFAULT_BASE_URL = "https://awardbrief.org";
 
 function printHelp() {
-  console.log(`AwardBrief CLI v${VERSION} — US Federal Grant + Award + IRS 990 Intelligence
+  console.log(`AwardBrief CLI v${VERSION} — 4-Source US Federal Grant, Award, IRS 990 & NIH RePORTER Intel
 
 Usage:
-  awardbrief dossier "<keyword>" [options]     Unified 3-source cross-join (Grants.gov + USAspending + IRS 990)
+  awardbrief dossier "<keyword>" [options]     Unified 4-source cross-join (Grants.gov + USAspending + IRS 990 + NIH)
   awardbrief grants "<keyword>" [options]      Open federal RFPs (Grants.gov)
   awardbrief awards "<keyword>" [options]      Historical federal grant awards (USAspending.gov)
   awardbrief nonprofits "<query>" [options]    IRS Form 990 nonprofit search (ProPublica)
+  awardbrief nih "<keyword>" [options]         NIH RePORTER v2 projects & Contact PIs
 
 Options:
   --api-key <key>      AwardBrief API key (or set AWARDBRIEF_API_KEY; omit for free preview)
   --format <fmt>       Output format for dossier: json | markdown | csv (default: markdown)
   --ein <ein>          Optional target EIN (e.g. 53-0196605)
   --recipient <name>   Optional USAspending recipient filter
+  --org <name>         Optional NIH RePORTER organization filter
+  --years <csv>        Optional NIH fiscal years (e.g. 2024,2025,2026)
   --state <XX>         Optional 2-letter state code for nonprofits
   --limit <n>          Max results per source
   --out <file>         Write output to file instead of stdout
@@ -25,9 +28,11 @@ Options:
   -v, --version        Print version
   -h, --help           Show help
 
-Get full API credits ($12 Starter / $29 Pro, Card & Apple Pay):
-  https://awardbrief.hype-support.workers.dev/#pricing
-Apify Store PPE Actor:
+Get full API credits ($12 Starter / $29 Pro one-time, vs. $99-$249/mo tools):
+  https://awardbrief.org/#pricing
+Google Sheets =IMPORTDATA() & n8n Guide:
+  https://awardbrief.org/google-sheets-federal-grants-tracker/
+Apify Store PPE & MCP Actor:
   https://apify.com/fetching_xerus_i4d/awardbrief-grants-990-intel
 `);
 }
@@ -127,6 +132,16 @@ async function main() {
     if (flags.state) p.set("state", String(flags.state));
     if (Number.isFinite(limit)) p.set("limit", String(limit));
     response = await fetch(`${baseUrl}/api/v1/nonprofits?${p.toString()}`, {
+      headers,
+      signal: AbortSignal.timeout(20_000),
+    });
+  } else if (command === "nih") {
+    const p = new URLSearchParams();
+    if (query) p.set("q", query);
+    if (flags.org) p.set("org", String(flags.org));
+    if (flags.years) p.set("fiscalYears", String(flags.years));
+    if (Number.isFinite(limit)) p.set("limit", String(limit));
+    response = await fetch(`${baseUrl}/api/v1/nih?${p.toString()}`, {
       headers,
       signal: AbortSignal.timeout(20_000),
     });
