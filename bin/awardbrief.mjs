@@ -1,13 +1,15 @@
 #!/usr/bin/env node
 import fs from "node:fs";
+import { runMcpServer } from "./mcp.mjs";
 
-const VERSION = "0.2.0";
+const VERSION = "0.3.0";
 const DEFAULT_BASE_URL = "https://awardbrief.org";
 
 function printHelp() {
-  console.log(`AwardBrief CLI v${VERSION} — 4-Source US Federal Grant, Award, IRS 990 & NIH RePORTER Intel
+  console.log(`AwardBrief CLI & MCP Server v${VERSION} — 4-Source US Federal Grant, Award, IRS 990 & NIH RePORTER Intel
 
 Usage:
+  awardbrief mcp                               Start zero-dependency stdio MCP server (for Claude, Cursor, Windsurf)
   awardbrief dossier "<keyword>" [options]     Unified 4-source cross-join (Grants.gov + USAspending + IRS 990 + NIH)
   awardbrief grants "<keyword>" [options]      Open federal RFPs (Grants.gov)
   awardbrief awards "<keyword>" [options]      Historical federal grant awards (USAspending.gov)
@@ -75,6 +77,10 @@ async function main() {
   }
 
   const command = positionals[0].toLowerCase();
+  if (command === "mcp") {
+    runMcpServer();
+    return;
+  }
   const query = positionals.slice(1).join(" ").trim();
   const baseUrl = String(flags["base-url"] || DEFAULT_BASE_URL).replace(/\/+$/, "");
   const apiKey = String(flags["api-key"] || process.env.AWARDBRIEF_API_KEY || "").trim();

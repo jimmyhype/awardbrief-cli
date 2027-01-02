@@ -1,0 +1,30 @@
+{
+  "$schema": "https://static.modelcontextprotocol.io/schemas/2025-10-17/server.schema.json",
+  "name": "io.github.jimmyhype/awardbrief",
+  "title": "AwardBrief — US Federal Grants, Awards, IRS 990 & NIH RePORTER",
+  "description": "Zero-dependency MCP server & CLI cross-joining open Grants.gov RFPs, USAspending.gov grant awards, ProPublica IRS Form 990 financials/EIN, and NIH RePORTER v2 projects & Contact PIs.",
+  "websiteUrl": "https://awardbrief.org",
+  "repository": {
+    "url": "https://github.com/jimmyhype/awardbrief-cli",
+    "source": "github"
+  },
+  "version": "0.3.0",
+  "packages": [
+    {
+      "registryType": "npm",
+      "identifier": "awardbrief-cli",
+      "version": "0.3.0",
+      "transport": {
+        "type": "stdio"
+      },
+      "environmentVariables": [
+        {
+          "name": "AWARDBRIEF_API_KEY",
+          "description": "Optional AwardBrief API key ($12 Starter / $29 Pro one-time at https://awardbrief.org/#pricing) for full bulk limits. Omit for free capped preview.",
+          "isRequired": false,
+          "isSecret": true
+        }
+      ]
+    }
+  ]
+}
